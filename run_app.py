@@ -1,20 +1,40 @@
-"""Launcher: starts the Streamlit app from inside the .exe."""
+"""Launcher: starts the Streamlit app from inside the single .exe."""
 import os
+import shutil
 import sys
 
 from streamlit.web import cli as stcli
 
-if False:  # never runs; tells PyInstaller which files and libraries to include
+if False:  # never runs; tells PyInstaller which libraries to include
     import app, crf_flow, crf_reader, moc_bot, product_rules  # noqa
 
+CODE = ["app.py", "crf_flow.py", "crf_reader.py", "moc_bot.py", "product_rules.py"]
+DATA = ["crf_fields.json"]
+
+
+def prepare():
+    """Copy the app to a permanent folder so saved files and logins survive restarts."""
+    source = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    target = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "MOC_CO_App")
+    os.makedirs(target, exist_ok=True)
+    for name in CODE:  # always use the newest code
+        shutil.copy2(os.path.join(source, name), os.path.join(target, name))
+    for name in DATA:  # keep any changes already made on this PC
+        if not os.path.exists(os.path.join(target, name)):
+            shutil.copy2(os.path.join(source, name), os.path.join(target, name))
+    return target
+
+
 if __name__ == "__main__":
-    base = os.path.dirname(os.path.abspath(sys.executable if getattr(sys, "frozen", False) else __file__))
-    os.chdir(base)
-    sys.path.insert(0, base)
+    folder = prepare()
+    os.chdir(folder)
+    sys.path.insert(0, folder)
     sys.argv = [
-        "streamlit", "run", os.path.join(base, "app.py"),
+        "streamlit", "run", os.path.join(folder, "app.py"),
         "--global.developmentMode=false",
         "--server.address=localhost",
         "--server.headless=false",
+        "--server.showEmailPrompt=false",
+        "--browser.gatherUsageStats=false",
     ]
     sys.exit(stcli.main())
