@@ -10,14 +10,14 @@ set "PLAYWRIGHT_BROWSERS_PATH=0"
 python -m playwright install firefox || goto :fail
 
 :build
-python -m PyInstaller --noconfirm --clean --onedir --name MOC_CO_App --contents-directory "." ^
+python -m PyInstaller --noconfirm --clean --onefile --name MOC_CO_App ^
   --collect-all streamlit %EXTRA% ^
   --add-data "app.py;." --add-data "crf_flow.py;." --add-data "crf_reader.py;." ^
   --add-data "moc_bot.py;." --add-data "product_rules.py;." --add-data "crf_fields.json;." ^
   run_app.py || goto :fail
 
 echo.
-echo Done. Run dist\MOC_CO_App\MOC_CO_App.exe
+echo Done. Run dist\MOC_CO_App.exe
 pause
 exit /b 0
 
