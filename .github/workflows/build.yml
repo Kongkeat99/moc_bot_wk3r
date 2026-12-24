@@ -19,7 +19,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: MOC_CO_App
-          path: dist/MOC_CO_App
+          path: dist/MOC_CO_App.exe
+          archive: false
           if-no-files-found: error
           retention-days: 3
