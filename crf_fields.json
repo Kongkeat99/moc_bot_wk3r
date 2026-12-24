@@ -1,0 +1,796 @@
+[
+  {
+    "id": "",
+    "label": "",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": false
+  },
+  {
+    "id": "",
+    "label": "LOK NARO",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": true
+  },
+  {
+    "id": "co-priority",
+    "label": "",
+    "name": "IsExpress",
+    "options": [
+      "Standard",
+      "Express"
+    ],
+    "required": false,
+    "tag": "select",
+    "type": "select-one",
+    "visible": false
+  },
+  {
+    "id": "co-form-sub",
+    "label": "",
+    "name": "COFormSub",
+    "options": [
+      "Please select",
+      "CRF_STANDARD",
+      "CRF_REX",
+      "CRF_CE"
+    ],
+    "required": false,
+    "tag": "select",
+    "type": "select-one",
+    "visible": true
+  },
+  {
+    "id": "exporter-name",
+    "label": "",
+    "name": "ExporterName",
+    "options": [
+      "Select a Company",
+      "TRAX APPAREL (CAMBODIA) CO., LTD"
+    ],
+    "required": false,
+    "tag": "select",
+    "type": "select-one",
+    "visible": true
+  },
+  {
+    "id": "exporter-address",
+    "label": "",
+    "name": "ExporterAddress",
+    "options": null,
+    "required": false,
+    "tag": "textarea",
+    "type": "textarea",
+    "visible": true
+  },
+  {
+    "id": "CoSubmissionPlace",
+    "label": "",
+    "name": "CoSubmissionPlace",
+    "options": [
+      "Select a Location",
+      "Banteay Meanchey",
+      "Banteay Meanchey (SEZ-O NEANG POI PET)",
+      "Banteay Meanchey (SEZ-POIPET PP)",
+      "Banteay Meanchey (SEZ-ROYAL GROUP POIPET)",
+      "Banteay Meanchey (SEZ-SANCO CAMBO INVESTMENT GROUP CO.,LTD)",
+      "Battambang",
+      "Kampong Cham",
+      "Kampong Cham (SEZ-JIANGSU NATIONAL ROAD NO.6)",
+      "Kampong Chhnang",
+      "Kampong Speu",
+      "Kampong Thom",
+      "Kampot",
+      "Kandal",
+      "Kandal (SEZ-ROYAL GROUP KANDAL)"
+    ],
+    "required": false,
+    "tag": "select",
+    "type": "select-one",
+    "visible": true
+  },
+  {
+    "id": "ExporterSignatory",
+    "label": "",
+    "name": "ExporterSignatory",
+    "options": [
+      "Please select a Signatory",
+      "POLLAWUT PATUMPATTANAKIT",
+      "CHANTIP JITHAISONG",
+      "NEANG MONIROTH",
+      "KHOEUN KUNTHEA",
+      "KHOEUN CHANMAKARA",
+      "LOK NARO",
+      "EAN VICHARA"
+    ],
+    "required": false,
+    "tag": "select",
+    "type": "select-one",
+    "visible": true
+  },
+  {
+    "id": "ConsigneeName",
+    "label": "Consignee Name",
+    "name": "ConsigneeName",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": true
+  },
+  {
+    "id": "ConsigneeAddress",
+    "label": "Consignee Address",
+    "name": "ConsigneeAddress",
+    "options": null,
+    "required": false,
+    "tag": "textarea",
+    "type": "textarea",
+    "visible": true
+  },
+  {
+    "id": "ImportingCountry",
+    "label": "",
+    "name": "ImportingCountry",
+    "options": [
+      "Select a Country",
+      "Afghanistan",
+      "Aland Islands",
+      "Albania",
+      "Algeria",
+      "American Samoa",
+      "Andorra",
+      "Angola",
+      "Anguilla",
+      "Antarctica",
+      "Antigua and Barbuda",
+      "Argentina",
+      "Armenia",
+      "Aruba",
+      "Ascension Island"
+    ],
+    "required": false,
+    "tag": "select",
+    "type": "select-one",
+    "visible": true
+  },
+  {
+    "id": "ShipDate",
+    "label": "",
+    "name": "ShipDate",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": true
+  },
+  {
+    "id": "",
+    "label": "",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": true
+  },
+  {
+    "id": "",
+    "label": "",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": true
+  },
+  {
+    "id": "MeansOfTransport",
+    "label": "Means of Transport",
+    "name": "MeansOfTransport",
+    "options": null,
+    "required": false,
+    "tag": "textarea",
+    "type": "textarea",
+    "visible": true
+  },
+  {
+    "id": "LoadingPort",
+    "label": "",
+    "name": "LoadingPort",
+    "options": [
+      "Select a Loading Port",
+      "AIR-Phnom Penh",
+      "AIR-Siem Reap",
+      "AIR-SIHANOUK INTERNATIONAL",
+      "AIR-TECHO INTERNATIONAL",
+      "BOAT",
+      "SEA-Kampong Ampil",
+      "SEA-Kampong Cham",
+      "SEA-Kampot",
+      "SEA-Koh Kong",
+      "SEA-Phnom Penh",
+      "SEA-Sihanoukville",
+      "TRUCK"
+    ],
+    "required": false,
+    "tag": "select",
+    "type": "select-one",
+    "visible": true
+  },
+  {
+    "id": "InvoiceNo",
+    "label": "",
+    "name": "InvoiceNo",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": true
+  },
+  {
+    "id": "InvoiceDate",
+    "label": "",
+    "name": "InvoiceDate",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": true
+  },
+  {
+    "id": "",
+    "label": "",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": true
+  },
+  {
+    "id": "TotalDescriptionHeader",
+    "label": "",
+    "name": "TotalDescriptionHeader",
+    "options": null,
+    "required": false,
+    "tag": "textarea",
+    "type": "textarea",
+    "visible": true
+  },
+  {
+    "id": "Unit",
+    "label": "",
+    "name": "Unit",
+    "options": [
+      "2U",
+      "ACR",
+      "AMH",
+      "AMP",
+      "ANN",
+      "APZ",
+      "ARE",
+      "ASM",
+      "ATM",
+      "ATT",
+      "BAG",
+      "BAR",
+      "BFT",
+      "BHP",
+      "BIL"
+    ],
+    "required": false,
+    "tag": "select",
+    "type": "select-one",
+    "visible": true
+  },
+  {
+    "id": "btn-add-item",
+    "label": "Add Item",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": true
+  },
+  {
+    "id": "btn-add-product",
+    "label": "Add Product",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": true
+  },
+  {
+    "id": "TotalDescriptionFooter",
+    "label": "",
+    "name": "TotalDescriptionFooter",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": true
+  },
+  {
+    "id": "total-fob-show-radio",
+    "label": "Yes",
+    "name": "ShowTotalFob",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "radio",
+    "visible": true
+  },
+  {
+    "id": "total-fob-hide-radio",
+    "label": "No",
+    "name": "ShowTotalFob",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "radio",
+    "visible": true
+  },
+  {
+    "id": "BToBOriginCountry",
+    "label": "",
+    "name": "BToBOriginCountry",
+    "options": [
+      "Afghanistan",
+      "Aland Islands",
+      "Albania",
+      "Algeria",
+      "American Samoa",
+      "Andorra",
+      "Angola",
+      "Anguilla",
+      "Antarctica",
+      "Antigua and Barbuda",
+      "Argentina",
+      "Armenia",
+      "Aruba",
+      "Ascension Island",
+      "Asia/Pacific Region"
+    ],
+    "required": false,
+    "tag": "select",
+    "type": "select-one",
+    "visible": true
+  },
+  {
+    "id": "btn-add-doc",
+    "label": "Upload Supporting Document(s)",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": true
+  },
+  {
+    "id": "btn-save-draft",
+    "label": "Save As Draft",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "submit",
+    "visible": true
+  },
+  {
+    "id": "btn-submit",
+    "label": "Submit",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": true
+  },
+  {
+    "id": "btn-preview",
+    "label": "Print Preview",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": true
+  },
+  {
+    "id": "btn-cancel-changes",
+    "label": "Cancel Changes",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": true
+  },
+  {
+    "id": "mark-upload-file-product",
+    "label": "",
+    "name": "markUpload",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "file",
+    "visible": false
+  },
+  {
+    "id": "item-marks-description-product",
+    "label": "",
+    "name": "Item.MarksDescription",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": false
+  },
+  {
+    "id": "prod-ddl",
+    "label": "",
+    "name": "Item.Product.Id",
+    "options": [
+      "Select a product",
+      "6109 B T-SHIRT 1",
+      "6110 M VEST (D 1)",
+      "6110 B VEST (E1)",
+      "6109 M T-SHIRT ( 0.15 KGS)",
+      "6109 M T-SHIRT (0.20 KGS)",
+      "6109 M LONG SLEEVES T-SHIRT (0.24 KGS)",
+      "6109 M T-SHIRT (0.11 KGS)",
+      "6109 M TANK TOP (0.16 KGS)",
+      "M TROUSERS (0.28 KGS)",
+      "6109 M T-SHIRT ( 0.18 KG )",
+      "6109 M T-SHIRT ( 0.14 KG )",
+      "6109 MT-SHIRT ( 0.23 KG )",
+      "6109 B T-SHIRT ( 0.16 KG )",
+      "6109 M T-SHIRT ( 0.10 KG )"
+    ],
+    "required": false,
+    "tag": "select",
+    "type": "select-one",
+    "visible": false
+  },
+  {
+    "id": "item-fob-value",
+    "label": "",
+    "name": "Item.ItemFobValue",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": false
+  },
+  {
+    "id": "fob-show-radio",
+    "label": "Yes",
+    "name": "Item.ShowFobValue",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "radio",
+    "visible": false
+  },
+  {
+    "id": "fob-hide-radio",
+    "label": "No",
+    "name": "Item.ShowFobValue",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "radio",
+    "visible": false
+  },
+  {
+    "id": "prod-item-no",
+    "label": "No.",
+    "name": "",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": false
+  },
+  {
+    "id": "prod-item-desc",
+    "label": "Description",
+    "name": "prod-item-desc",
+    "options": null,
+    "required": false,
+    "tag": "textarea",
+    "type": "textarea",
+    "visible": false
+  },
+  {
+    "id": "prod-item-criterion",
+    "label": "Criterion",
+    "name": "",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": false
+  },
+  {
+    "id": "prod-item-quantity",
+    "label": "Quantity",
+    "name": "",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": false
+  },
+  {
+    "id": "add-item-prod-mini",
+    "label": "",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": false
+  },
+  {
+    "id": "btn-submit-product",
+    "label": "Add",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "submit",
+    "visible": false
+  },
+  {
+    "id": "btn-save-product",
+    "label": "Save",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "submit",
+    "visible": false
+  },
+  {
+    "id": "",
+    "label": "Cancel",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": false
+  },
+  {
+    "id": "item-no",
+    "label": "",
+    "name": "Item.ItemNo",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": true
+  },
+  {
+    "id": "mark-upload-file",
+    "label": "",
+    "name": "markUpload",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "file",
+    "visible": true
+  },
+  {
+    "id": "item-marks-description",
+    "label": "",
+    "name": "Item.MarksDescription",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": true
+  },
+  {
+    "id": "item-description",
+    "label": "",
+    "name": "Item.Description",
+    "options": null,
+    "required": false,
+    "tag": "textarea",
+    "type": "textarea",
+    "visible": true
+  },
+  {
+    "id": "item-criterion",
+    "label": "",
+    "name": "Item.Criterion",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": true
+  },
+  {
+    "id": "btn-item-submit",
+    "label": "Add",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "submit",
+    "visible": true
+  },
+  {
+    "id": "btn-save",
+    "label": "Save",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "submit",
+    "visible": false
+  },
+  {
+    "id": "",
+    "label": "Cancel",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": true
+  },
+  {
+    "id": "doc-upload-file",
+    "label": "",
+    "name": "docUpload",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "file",
+    "visible": false
+  },
+  {
+    "id": "",
+    "label": "",
+    "name": "",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": false
+  },
+  {
+    "id": "supporting-doc-type",
+    "label": "",
+    "name": "Document.FileDescription",
+    "options": null,
+    "required": false,
+    "tag": "input",
+    "type": "text",
+    "visible": false
+  },
+  {
+    "id": "btn-doc-upload",
+    "label": "Upload",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "submit",
+    "visible": false
+  },
+  {
+    "id": "btn-doc-save",
+    "label": "Save",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "submit",
+    "visible": false
+  },
+  {
+    "id": "",
+    "label": "Cancel",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": false
+  },
+  {
+    "id": "btn-delete-item",
+    "label": "Yes",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "submit",
+    "visible": false
+  },
+  {
+    "id": "btn-delete-doc",
+    "label": "Yes",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "submit",
+    "visible": false
+  },
+  {
+    "id": "",
+    "label": "No",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": false
+  },
+  {
+    "id": "btn-discard-yes",
+    "label": "Yes",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "submit",
+    "visible": false
+  },
+  {
+    "id": "",
+    "label": "No",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": false
+  },
+  {
+    "id": "",
+    "label": "No",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": false
+  },
+  {
+    "id": "btn-submit-confirm",
+    "label": "Yes",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": false
+  },
+  {
+    "id": "",
+    "label": "No",
+    "name": "",
+    "options": null,
+    "required": null,
+    "tag": "button",
+    "type": "button",
+    "visible": false
+  }
+]
