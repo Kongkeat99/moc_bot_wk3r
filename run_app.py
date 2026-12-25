@@ -1,4 +1,5 @@
 """Launcher: starts the Streamlit app from inside the single .exe."""
+import glob
 import os
 import shutil
 import sys
@@ -10,6 +11,13 @@ if False:  # never runs; tells PyInstaller which libraries to include
 
 CODE = ["app.py", "crf_flow.py", "crf_reader.py", "moc_bot.py", "product_rules.py"]
 DATA = ["crf_fields.json"]
+
+
+# Checked in this order. %USERPROFILE% means C:\\Users\\<the user's name>.
+FIREFOX_PATHS = [
+    r"C:\Program Files\Mozilla Firefox\firefox.exe",                      # path 1
+    r"%USERPROFILE%\.cache\selenium\firefox\win64\162.0.2\firefox.exe",  # path 2
+]
 
 
 def registry_value(hive, key, name=""):
@@ -24,6 +32,8 @@ def registry_value(hive, key, name=""):
 def firefox_candidates():
     """Places where firefox.exe may be, best first."""
     yield os.environ.get("FIREFOX_PATH")
+    for path in FIREFOX_PATHS:
+        yield os.path.expandvars(path)
     for hive in ("HKEY_CURRENT_USER", "HKEY_LOCAL_MACHINE"):
         yield registry_value(hive, r"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\firefox.exe")
         for root in (r"SOFTWARE\Mozilla", r"SOFTWARE\WOW6432Node\Mozilla"):
@@ -36,6 +46,11 @@ def firefox_candidates():
         if os.environ.get(variable):
             yield os.path.join(os.environ[variable], "Mozilla Firefox", "firefox.exe")
     yield shutil.which("firefox.exe")
+    # Firefox downloaded by Selenium, e.g. C:\\Users\\<name>\\.cache\\selenium\\firefox\\win64\\162.0.2
+    pattern = os.path.join(os.path.expanduser("~"), ".cache", "selenium", "firefox", "*", "*", "firefox.exe")
+    yield from sorted(glob.glob(pattern), reverse=True,
+                      key=lambda p: [int(n) if n.isdigit() else 0
+                                     for n in os.path.basename(os.path.dirname(p)).split(".")])
 
 
 def find_firefox():
