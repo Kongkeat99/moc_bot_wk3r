@@ -12,15 +12,41 @@ CODE = ["app.py", "crf_flow.py", "crf_reader.py", "moc_bot.py", "product_rules.p
 DATA = ["crf_fields.json"]
 
 
+def registry_value(hive, key, name=""):
+    import winreg
+    try:
+        with winreg.OpenKey(getattr(winreg, hive), key) as handle:
+            return winreg.QueryValueEx(handle, name)[0]
+    except OSError:
+        return None
+
+
+def firefox_candidates():
+    """Places where firefox.exe may be, best first."""
+    yield os.environ.get("FIREFOX_PATH")
+    for hive in ("HKEY_CURRENT_USER", "HKEY_LOCAL_MACHINE"):
+        yield registry_value(hive, r"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\firefox.exe")
+        for root in (r"SOFTWARE\Mozilla", r"SOFTWARE\WOW6432Node\Mozilla"):
+            for product in ("Mozilla Firefox", "Firefox Developer Edition", "Mozilla Firefox ESR"):
+                base = root + "\\" + product
+                version = registry_value(hive, base, "CurrentVersion")
+                if version:
+                    yield registry_value(hive, base + "\\" + version + r"\Main", "PathToExe")
+    for variable in ("ProgramW6432", "ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"):
+        if os.environ.get(variable):
+            yield os.path.join(os.environ[variable], "Mozilla Firefox", "firefox.exe")
+    yield shutil.which("firefox.exe")
+
+
 def find_firefox():
-    """Tell the app where firefox.exe is (run.bat is not used by the .exe)."""
-    if os.path.isfile(os.environ.get("FIREFOX_PATH", "")):
-        return
-    for root in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"):
-        path = os.path.join(os.environ.get(root, ""), "Mozilla Firefox", "firefox.exe")
-        if os.environ.get(root) and os.path.isfile(path):
+    """Set FIREFOX_PATH automatically, so users do not have to."""
+    for path in firefox_candidates():
+        path = (path or "").strip().strip('"')
+        if path.lower().endswith("firefox.exe") and os.path.isfile(path):
             os.environ["FIREFOX_PATH"] = path
+            print("Firefox found:", path, flush=True)
             return
+    print("Firefox NOT found. Install it from mozilla.org.", flush=True)
 
 
 def prepare():
