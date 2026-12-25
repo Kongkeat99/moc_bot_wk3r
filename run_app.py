@@ -12,6 +12,17 @@ CODE = ["app.py", "crf_flow.py", "crf_reader.py", "moc_bot.py", "product_rules.p
 DATA = ["crf_fields.json"]
 
 
+def find_firefox():
+    """Tell the app where firefox.exe is (run.bat is not used by the .exe)."""
+    if os.path.isfile(os.environ.get("FIREFOX_PATH", "")):
+        return
+    for root in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"):
+        path = os.path.join(os.environ.get(root, ""), "Mozilla Firefox", "firefox.exe")
+        if os.environ.get(root) and os.path.isfile(path):
+            os.environ["FIREFOX_PATH"] = path
+            return
+
+
 def prepare():
     """Copy the app to a permanent folder so saved files and logins survive restarts."""
     source = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
@@ -26,6 +37,7 @@ def prepare():
 
 
 if __name__ == "__main__":
+    find_firefox()
     folder = prepare()
     os.chdir(folder)
     sys.path.insert(0, folder)
