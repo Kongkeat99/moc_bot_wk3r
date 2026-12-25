@@ -13,6 +13,13 @@ CODE = ["app.py", "crf_flow.py", "crf_reader.py", "moc_bot.py", "product_rules.p
 DATA = ["crf_fields.json"]
 
 
+# Checked in this order. %USERPROFILE% means C:\\Users\\<the user's name>.
+FIREFOX_PATHS = [
+    r"C:\Program Files\Mozilla Firefox\firefox.exe",                      # path 1
+    r"%USERPROFILE%\.cache\selenium\firefox\win64\162.0.2\firefox.exe",  # path 2
+]
+
+
 def registry_value(hive, key, name=""):
     import winreg
     try:
@@ -25,6 +32,8 @@ def registry_value(hive, key, name=""):
 def firefox_candidates():
     """Places where firefox.exe may be, best first."""
     yield os.environ.get("FIREFOX_PATH")
+    for path in FIREFOX_PATHS:
+        yield os.path.expandvars(path)
     for hive in ("HKEY_CURRENT_USER", "HKEY_LOCAL_MACHINE"):
         yield registry_value(hive, r"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\firefox.exe")
         for root in (r"SOFTWARE\Mozilla", r"SOFTWARE\WOW6432Node\Mozilla"):
